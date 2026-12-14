@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Mini CMS — Tarisa Nisrina Azida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="wizarding-body">
+  <!-- Lumos Maxima Cursor Spotlight -->
+  <div id="lumos-spotlight" class="lumos-spotlight" aria-hidden="true"></div>
+
+  <!-- Latar Langit Hogwarts -->
+  <div class="hogwarts-sky-layer" aria-hidden="true">
+    <div class="full-moon-glow"></div>
+    <svg viewBox="0 0 1200 540" fill="none" xmlns="http://www.w3.org/2000/svg" class="hogwarts-castle-svg">
+      <path d="M0 540V390L36 365V275L58 205L80 275V365L114 380V295L135 225L156 295V378L198 345V215L228 105L258 215V348L302 368V285L326 215L350 285V395L408 370V305L432 245L456 305V418L522 395V340L546 295L570 340V435L650 415V370L675 335L700 370V450L790 432V392L820 355L850 392V540H0Z" fill="#03050A"/>
+    </svg>
+    <div class="hogwarts-mist"></div>
+  </div>
+
+  <!-- Lilin Melayang Great Hall -->
+  <div class="great-hall-candles" aria-hidden="true">
+    <span class="floating-candle fc-1"></span>
+    <span class="floating-candle fc-2"></span>
+    <span class="floating-candle fc-5"></span>
+    <span class="floating-candle fc-8"></span>
+    <span class="floating-candle fc-10"></span>
+  </div>
+
+  <main id="admin-main" class="container wizarding-stage">
+    <!-- Section Login (Tampil jika BELUM login) -->
+    <section id="login-section" class="login-section">
+      <div class="login-box hp-project-card mirror-login-arch">
+        <p class="hp-incantation login-kicker">&ldquo;Alohomora&rdquo;</p>
+        <h1 id="login-heading" class="hp-chapter-heading">Admin Login</h1>
+        <p class="wizarding-body muted-subtitle">Masuk untuk mengelola arsip karya dan analisis novel Tarisa Nisrina Azida.</p>
+        <form id="login-form" class="form-stack">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" name="email" required placeholder="admin@tarisa.dev" autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" name="password" required placeholder="Masukkan password" autocomplete="current-password">
+          </div>
+          <p id="login-error" class="feedback-error hidden" role="alert"></p>
+          <button id="login-submit-btn" type="submit" class="hp-btn-primary">Buka Gerbang CMS</button>
+        </form>
+        <p class="back-link-wrap">
+          <a id="login-back-link" href="index.html" class="back-text-link">&larr; Kembali ke Halaman Publik</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Dashboard Mini CMS (Tampil jika SUDAH login) -->
+    <section id="cms-dashboard" class="cms-dashboard hidden">
+      <header id="cms-header" class="cms-header">
+        <div>
+          <p class="hp-incantation cms-kicker">Headmaster's Study &bull; Mini CMS</p>
+          <h1 id="cms-title" class="hp-chapter-heading">Dashboard Mini CMS</h1>
+          <p id="cms-user-info" class="cms-user-meta">Modular Knowledge &amp; Reading Analytics System &mdash; Tarisa Nisrina Azida</p>
+        </div>
+        <div class="cms-actions">
+          <a id="back-to-public-link" href="index.html" class="hp-btn-brass">Lihat Halaman Publik</a>
+          <button id="logout-btn" type="button" class="hp-btn-primary">Logout</button>
+        </div>
+      </header>
+
+      <!-- Form Tambah Konten (Create) -->
+      <section id="add-content-section" class="hp-project-card cms-panel">
+        <h2 id="add-content-heading" class="hp-chapter-heading panel-title">Tambah Konten Baru</h2>
+        <form id="add-content-form" class="form-stack">
+          <div class="form-group">
+            <label for="content-title">Judul</label>
+            <input id="content-title" type="text" name="title" required placeholder="Contoh: Laut Bercerita">
+          </div>
+          <div class="form-group">
+            <label for="content-author">Karya / Penulis</label>
+            <input id="content-author" type="text" name="author" required placeholder="Contoh: Leila S. Chudori">
+          </div>
+          <div class="form-group">
+            <label for="content-category">Kategori</label>
+            <input id="content-category" type="text" name="category" required placeholder="Contoh: Analisis Alur Novel / Backend &amp; Data">
+          </div>
+          <div class="form-group">
+            <label for="content-image-url">URL Gambar (Opsional)</label>
+            <input id="content-image-url" type="url" name="image_url" placeholder="https://example.com/gambar.jpg">
+          </div>
+          <div class="form-group">
+            <label for="content-summary">Ringkasan Singkat</label>
+            <textarea id="content-summary" name="summary" rows="2" required placeholder="Ringkasan singkat 1-2 kalimat untuk tampilan kartu."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="content-body">Isi Lengkap</label>
+            <textarea id="content-body" name="content" rows="6" required placeholder="Tulis analisis lengkap atau detail proyek di sini..."></textarea>
+          </div>
+          <p id="form-feedback" class="feedback-success hidden" role="status"></p>
+          <button id="add-content-submit-btn" type="submit" class="hp-btn-primary">Simpan ke Pensieve</button>
+        </form>
+      </section>
+
+      <!-- Daftar Kelola & Hapus Konten (Read & Delete) -->
+      <section id="admin-content-section" class="hp-project-card cms-panel">
+        <h2 id="admin-content-heading" class="hp-chapter-heading panel-title">Daftar Konten Tersimpan</h2>
+        <div id="admin-content-list" class="admin-content-list" aria-live="polite">
+          <!-- Daftar item CMS dirender oleh app.js -->
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>

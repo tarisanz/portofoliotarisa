@@ -1,0 +1,1396 @@
+/* ==========================================================================
+   DESIGN.md — The Wizarding World Portfolio Design System
+   ========================================================================== */
+
+:root {
+  /* === 1. LATAR BELAKANG KASTIL & MALAM (Castle & Forbidden Forest) === */
+  --bg-hogwarts-night: #070B14;       /* Langit malam pekat di atas menara kastil */
+  --bg-chamber-stone: #0F1726;        /* Batu dinding kastil dalam bayangan */
+  --bg-great-hall-wood: #1A110B;      /* Kayu mahoni gelap & bayangan hangat Great Hall */
+  --bg-parchment-dark: #241C14;       /* Perkamen gelap untuk kartu studi kasus */
+
+  /* === 2. EMAS IKONIK & LILIN MELAYANG (Wizarding Gold & Candlelight) === */
+  --gold-snitch: #FFD166;             /* Kilau emas terang Golden Snitch (Highlight utama) */
+  --gold-title: #D4AF37;              /* Emas klasik ukiran judul Harry Potter */
+  --gold-brass: #9C7A3C;              /* Kuningan tua untuk bingkai & garis peta */
+  --candle-flame: #FF9F1C;            /* Cahaya api lilin melayang & lentera Hagrid */
+  --amber-aura: rgba(255, 159, 28, 0.28); /* Pendaran hangat di sekitar elemen hero */
+
+  /* === 3. CAHAYA MANTRA & RAMUAN (Spells & Potions Glow) === */
+  --patronus-blue: #4CC9F0;           /* Cahaya perak-biru mantra Expecto Patronum / Lumos */
+  --patronus-mist: rgba(76, 201, 240, 0.22); /* Kabut pelindung di belakang foto profil */
+  --floo-emerald: #10B981;            /* Hijau api bubuk Floo (Status: Available / Online) */
+  --amortentia-violet: #7209B7;       /* Ungu mistis ramuan & Piala Api (Goblet of Fire) */
+
+  /* === 4. PALET EMPAT ASRAMA HOGWARTS (Semantic Accents & Badges) === */
+  --gryffindor-crimson: #740001;      /* Merah marun tua (Featured / Primary Badge) */
+  --gryffindor-scarlet: #AE0001;      /* Merah menyala untuk hover aksen hangat */
+  --slytherin-emerald: #1A472A;       /* Hijau zamrud gelap (Backend / Architecture Tag) */
+  --ravenclaw-bronze: #222F5B;        /* Biru tengah malam (UI/UX & Research Tag) */
+  --hufflepuff-ochre: #ECB939;        /* Kuning mustard hangat (Tools & Collaboration Tag) */
+
+  /* === 5. TIPOGRAFI & TINTA PERKAMEN (Parchment & Ink) === */
+  --text-parchment: #F4EAD5;          /* Putih gading perkamen kuno (Teks utama) */
+  --text-owl-silver: #C5D1E0;         /* Abu-abu perak Hedwig (Paragraf deskripsi) */
+  --text-ink-faded: #8A7F70;          /* Tinta sepia pudar untuk metadata & catatan kaki */
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.wizarding-body {
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-parchment);
+  background-color: var(--bg-hogwarts-night);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+a {
+  color: var(--text-parchment);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.parchment-ink {
+  color: var(--gold-snitch);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Lumos Maxima Cursor Spotlight & Hogwarts Sky Backdrop
+   ========================================================================== */
+.lumos-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 280px at var(--lumos-x, 50%) var(--lumos-y, 28%),
+    rgba(76, 201, 240, 0.12),
+    transparent 80%
+  );
+}
+
+.hogwarts-sky-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 62% 14%, #131F36 0%, var(--bg-hogwarts-night) 68%);
+}
+
+.full-moon-glow {
+  position: absolute;
+  top: 5%;
+  right: 12%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 234, 213, 0.24) 0%,
+    rgba(76, 201, 240, 0.14) 42%,
+    transparent 74%
+  );
+  filter: blur(8px);
+}
+
+.hogwarts-castle-svg {
+  position: absolute;
+  top: 0;
+  left: -40px;
+  width: min(1050px, 100vw);
+  opacity: 0.22;
+}
+
+.hogwarts-mist {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(76, 201, 240, 0.1) 0%, transparent 46%),
+    radial-gradient(circle at 76% 32%, rgba(255, 159, 28, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 48% 82%, rgba(26, 71, 42, 0.14) 0%, transparent 52%);
+}
+
+/* ==========================================================================
+   Signature Element 1: Floating Great Hall Candles
+   ========================================================================== */
+.great-hall-candles {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-candle {
+  position: absolute;
+  width: 2px;
+  height: 18px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, #FFF8DC 0%, rgba(244, 234, 213, 0.7) 45%, rgba(156, 122, 60, 0.18) 100%);
+  box-shadow: 0 0 12px var(--candle-flame), 0 -4px 10px rgba(255, 209, 102, 0.75);
+  animation: floatCandle 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.floating-candle::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 7px;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle, #FFFFFF 0%, var(--gold-snitch) 45%, var(--candle-flame) 100%);
+  box-shadow: 0 0 14px var(--candle-flame);
+}
+
+.fc-1  { top: 10%; left: 8%;  animation-delay: 0s; }
+.fc-2  { top: 16%; left: 19%; animation-delay: -1.4s; }
+.fc-3  { top: 8%;  left: 33%; animation-delay: -2.8s; }
+.fc-4  { top: 14%; left: 47%; animation-delay: -0.9s; }
+.fc-5  { top: 9%;  left: 61%; animation-delay: -3.5s; }
+.fc-6  { top: 17%; left: 74%; animation-delay: -2.1s; }
+.fc-7  { top: 11%; left: 88%; animation-delay: -4.2s; }
+.fc-8  { top: 38%; left: 6%;  animation-delay: -1.8s; opacity: 0.7; }
+.fc-9  { top: 44%; left: 93%; animation-delay: -3.1s; opacity: 0.7; }
+.fc-10 { top: 62%; left: 10%; animation-delay: -2.4s; opacity: 0.65; }
+.fc-11 { top: 68%; left: 89%; animation-delay: -0.5s; opacity: 0.65; }
+.fc-12 { top: 24%; left: 54%; animation-delay: -4.8s; opacity: 0.75; }
+
+@keyframes floatCandle {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translateY(-14px);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Signature Element 2: Marauder's Map Footsteps & Ink Reveal
+   ========================================================================== */
+.marauders-trail {
+  position: fixed;
+  top: 50%;
+  left: 18px;
+  transform: translateY(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.marauders-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(156, 122, 60, 0.45), transparent);
+}
+
+.marauders-footsteps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+.footstep-pair {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--gold-brass);
+  opacity: 0.22;
+  transition: opacity 0.35s ease, color 0.35s ease, text-shadow 0.35s ease;
+}
+
+.footstep-pair.is-active {
+  opacity: 1;
+  color: var(--gold-snitch);
+  text-shadow: 0 0 10px var(--amber-aura);
+}
+
+.ink-reveal {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(10px);
+  transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s ease;
+}
+
+.ink-reveal.is-revealed {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Signature Element 4: Golden Snitch Interactive Trigger
+   ========================================================================== */
+.golden-snitch-trigger {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 20;
+  width: 72px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.snitch-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(255, 209, 102, 0.45));
+  transition: filter 0.3s ease;
+}
+
+.golden-snitch-trigger:hover,
+.golden-snitch-trigger:focus-visible {
+  transform: translateY(-4px) scale(1.08);
+  outline: none;
+}
+
+.golden-snitch-trigger:hover .snitch-svg,
+.golden-snitch-trigger:focus-visible .snitch-svg {
+  filter: drop-shadow(0 0 22px var(--gold-snitch));
+}
+
+.golden-snitch-trigger:hover .snitch-wing-left {
+  transform-origin: 36px 24px;
+  animation: flutterLeft 0.16s ease-in-out infinite alternate;
+}
+
+.golden-snitch-trigger:hover .snitch-wing-right {
+  transform-origin: 60px 24px;
+  animation: flutterRight 0.16s ease-in-out infinite alternate;
+}
+
+@keyframes flutterLeft {
+  from { transform: rotate(-8deg); }
+  to   { transform: rotate(14deg); }
+}
+
+@keyframes flutterRight {
+  from { transform: rotate(8deg); }
+  to   { transform: rotate(-14deg); }
+}
+
+/* ==========================================================================
+   Layout Container & Stage
+   ========================================================================== */
+.wizarding-stage {
+  position: relative;
+  z-index: 5;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+@media (min-width: 960px) {
+  .container {
+    padding-left: 56px;
+    padding-right: 56px;
+  }
+}
+
+.wizarding-section {
+  position: relative;
+  padding: 68px 0;
+}
+
+/* ==========================================================================
+   Typography System (Exact DESIGN.md Spec)
+   ========================================================================== */
+.hp-incantation {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  letter-spacing: 0.08em;
+  color: var(--gold-snitch);
+  text-shadow: 0 0 12px rgba(255, 209, 102, 0.4);
+}
+
+.hp-hero-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2.8rem, 6.5vw, 5.8rem);
+  font-weight: 900;
+  line-height: 1.05;
+  background: linear-gradient(180deg, #FFF8DC 0%, #FFD166 42%, #D4AF37 78%, #8C6218 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 28px rgba(212, 175, 55, 0.4));
+}
+
+.hp-chapter-heading {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-parchment);
+  text-shadow: 0 2px 15px rgba(255, 159, 28, 0.35);
+}
+
+.wizarding-body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-owl-silver);
+}
+
+/* ==========================================================================
+   Signature Element 3: Deathly Hallows Geometric Dividers
+   ========================================================================== */
+.hallows-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hallows-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-brass), transparent);
+}
+
+.hallows-svg {
+  width: 34px;
+  height: 30px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.55));
+}
+
+/* ==========================================================================
+   BAGIAN 1: PLATFORM 9 3/4 — THE ARRIVAL
+   ========================================================================== */
+.hero-arrival {
+  padding-top: 44px;
+  padding-bottom: 76px;
+}
+
+.arrival-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.arrival-header .hp-incantation {
+  margin-bottom: 8px;
+}
+
+.platform-tag {
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--patronus-blue);
+  margin-bottom: 0;
+}
+
+.arrival-title-stage {
+  text-align: center;
+  margin: 0 auto 42px;
+  max-width: 1000px;
+}
+
+.arrival-title-stage .hp-hero-title {
+  margin-bottom: 14px;
+}
+
+.arrival-archetype {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.18rem, 2vw, 1.52rem);
+  font-weight: 600;
+  color: var(--text-parchment);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+  margin-bottom: 0;
+}
+
+.arrival-ensemble-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(270px, 0.85fr);
+  align-items: center;
+  gap: 44px;
+}
+
+.arrival-card {
+  padding: 32px;
+}
+
+.floo-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  margin-bottom: 18px;
+  border-radius: 4px;
+  background: rgba(236, 185, 57, 0.16);
+  border: 1px solid rgba(236, 185, 57, 0.55);
+}
+
+.floo-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--hufflepuff-ochre);
+  box-shadow: 0 0 10px var(--hufflepuff-ochre);
+}
+
+.floo-text {
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #FDE68A;
+}
+
+.arrival-hook {
+  margin-bottom: 20px;
+}
+
+.house-tags-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Potret Hidup Dual-Tone + Mask Fade */
+.arrival-portrait-col {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.patronus-aura {
+  position: absolute;
+  inset: -10%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 35%, var(--patronus-mist) 0%, transparent 52%),
+    radial-gradient(circle at 72% 45%, var(--amber-aura) 0%, transparent 56%);
+  filter: blur(18px);
+}
+
+.moving-portrait-frame {
+  position: relative;
+  border: 2px solid var(--gold-brass);
+  border-radius: 6px;
+  background: var(--bg-chamber-stone);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), inset 0 0 24px rgba(255, 209, 102, 0.12);
+  overflow: hidden;
+}
+
+.portrait-mask-container {
+  width: min(340px, 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+
+.protagonist-portrait-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+}
+
+.moving-portrait-frame:hover .protagonist-portrait-svg {
+  transform: scale(1.05);
+  filter: brightness(1.08);
+}
+
+.portrait-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--gold-snitch);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.pc-tl { top: 6px; left: 6px; border-width: 2px 0 0 2px; }
+.pc-tr { top: 6px; right: 6px; border-width: 2px 2px 0 0; }
+.pc-bl { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; }
+.pc-br { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
+
+/* ==========================================================================
+   Komponen CSS DESIGN.md (Cards, Buttons & Four Houses Badges)
+   ========================================================================== */
+.hp-project-card {
+  background: linear-gradient(160deg, rgba(15, 23, 38, 0.88) 0%, rgba(7, 11, 20, 0.96) 100%);
+  border: 1px solid rgba(156, 122, 60, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(76, 201, 240, 0.05);
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.hp-project-card:hover {
+  border-color: var(--gold-snitch);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.95), 0 0 30px rgba(76, 201, 240, 0.25);
+}
+
+.hp-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--gryffindor-crimson) 0%, #4A0001 100%);
+  color: var(--gold-snitch);
+  font-family: 'Cinzel', serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.85rem 1.7rem;
+  border: 1px solid var(--gold-title);
+  border-radius: 4px;
+  box-shadow: 0 4px 20px rgba(116, 0, 1, 0.5), inset 0 0 10px rgba(255, 209, 102, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hp-btn-primary:hover,
+.hp-btn-primary:focus-visible {
+  background: linear-gradient(135deg, var(--gryffindor-scarlet) 0%, var(--gryffindor-crimson) 100%);
+  box-shadow: 0 0 25px rgba(255, 209, 102, 0.55);
+  transform: scale(1.03);
+  outline: none;
+}
+
+.hp-btn-brass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 38, 0.82);
+  color: var(--text-parchment);
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.8rem 1.35rem;
+  border: 1px solid var(--gold-brass);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hp-btn-brass:hover,
+.hp-btn-brass:focus-visible {
+  border-color: var(--gold-snitch);
+  color: var(--gold-snitch);
+  box-shadow: 0 0 18px rgba(76, 201, 240, 0.25);
+  outline: none;
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.15rem;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--gryffindor-crimson) 0%, #4A0001 100%);
+  border: 1px solid var(--gold-brass);
+  color: var(--gold-snitch);
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-danger:hover,
+.btn-danger:focus-visible {
+  background: var(--gryffindor-scarlet);
+  border-color: var(--gold-snitch);
+  box-shadow: 0 0 18px rgba(174, 0, 1, 0.65);
+  outline: none;
+}
+
+/* House Badges */
+.house-badge,
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.badge-gryffindor { background: rgba(116, 0, 1, 0.45); border: 1px solid #AE0001; color: #FFD166; }
+.badge-slytherin  { background: rgba(26, 71, 42, 0.45); border: 1px solid #2A623D; color: #A7F3D0; }
+.badge-ravenclaw  { background: rgba(34, 47, 91, 0.55); border: 1px solid #3B5998; color: #BAE6FD; }
+.badge-hufflepuff { background: rgba(236, 185, 57, 0.2); border: 1px solid #ECB939; color: #FDE68A; }
+
+/* Roman Monumental Numerals */
+.roman-numeral {
+  position: absolute;
+  right: 18px;
+  bottom: -6px;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(3.6rem, 5vw, 5rem);
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(212, 175, 55, 0.12);
+  text-shadow: 0 0 24px rgba(114, 9, 183, 0.42);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ==========================================================================
+   BAGIAN 2: THE MIRROR OF ERISED — Warm Great Hall & Gothic Archway
+   ========================================================================== */
+.mirror-erised-band {
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    rgba(255, 159, 28, 0.14) 0%,
+    rgba(26, 17, 11, 0.88) 58%,
+    transparent 100%
+  );
+}
+
+.mirror-erised-arch {
+  padding: 56px 36px 44px;
+  border-radius: 180px 180px 12px 12px;
+  border: 2px solid rgba(156, 122, 60, 0.5);
+  background: linear-gradient(180deg, rgba(36, 28, 20, 0.86) 0%, rgba(15, 23, 38, 0.92) 100%);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85), inset 0 0 42px rgba(255, 159, 28, 0.12);
+}
+
+.mirror-crown-inscription {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.mirror-crown-inscription span {
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-snitch);
+}
+
+.mirror-title {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.mirror-subtitle {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 36px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.pillar-card {
+  padding: 26px 24px 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(160deg, rgba(36, 28, 20, 0.9) 0%, rgba(15, 23, 38, 0.95) 100%);
+}
+
+.pillar-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-parchment);
+  margin-bottom: 0;
+}
+
+.pillar-card p {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   BAGIAN 3: THE PENSIEVE — Selected Works (Silver-Blue Mist + Brass Frames)
+   ========================================================================== */
+.pensieve-band {
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(76, 201, 240, 0.1) 0%,
+    rgba(114, 9, 183, 0.08) 45%,
+    transparent 85%
+  );
+}
+
+.chapter-intro {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 42px;
+}
+
+.chapter-intro .hp-incantation {
+  margin-bottom: 8px;
+}
+
+.chapter-intro .hp-chapter-heading {
+  margin-bottom: 12px;
+}
+
+.theme-subtitle {
+  margin-bottom: 0;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 26px;
+}
+
+.portfolio-card {
+  padding: 16px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.portfolio-card:focus-visible {
+  outline: 2px solid var(--gold-snitch);
+  outline-offset: 2px;
+}
+
+.portfolio-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 2px solid var(--gold-brass);
+  border-radius: 6px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, var(--bg-chamber-stone) 0%, var(--bg-hogwarts-night) 100%);
+}
+
+.portfolio-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+}
+
+.portfolio-card:hover .portfolio-card-img,
+.portfolio-card:focus-visible .portfolio-card-img {
+  transform: scale(1.02);
+  filter: brightness(1.08);
+}
+
+.portfolio-card-body {
+  padding: 18px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.portfolio-card-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-parchment);
+  margin-bottom: 0;
+}
+
+.title-main {
+  display: block;
+}
+
+.title-author {
+  display: block;
+  margin-top: 4px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.84em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: var(--gold-snitch);
+}
+
+.portfolio-card-summary {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--text-owl-silver);
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   BAGIAN 4: THE OWLERY & MANIFESTO
+   ========================================================================== */
+.owlery-manifesto-band {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(255, 159, 28, 0.14) 0%,
+    rgba(26, 17, 11, 0.85) 55%,
+    transparent 100%
+  );
+  padding-top: 76px;
+  padding-bottom: 84px;
+}
+
+.manifesto-wrap {
+  text-align: center;
+  max-width: 780px;
+}
+
+.wax-seal-crest {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--gryffindor-scarlet) 0%, var(--gryffindor-crimson) 68%, #3B0000 100%);
+  border: 2px solid var(--gold-title);
+  box-shadow: 0 6px 20px rgba(116, 0, 1, 0.7), 0 0 18px rgba(255, 209, 102, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--gold-snitch);
+}
+
+.manifesto-wrap .hp-incantation {
+  margin-bottom: 10px;
+}
+
+.manifesto-quote {
+  margin: 0 auto 14px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--text-parchment);
+  text-shadow: 0 2px 16px rgba(255, 159, 28, 0.28);
+}
+
+.manifesto-signoff {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-brass);
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   FOOTER — Hanya Sosmed, Copyright (Simbol Kuning) & Tautan Admin
+   ========================================================================== */
+.site-footer {
+  background-color: #04070D;
+  border-top: 1px solid rgba(156, 122, 60, 0.28);
+  padding: 28px 0 34px;
+}
+
+.footer-compact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.footer-socials a {
+  color: var(--text-owl-silver);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer-socials a:hover,
+.footer-socials a:focus-visible {
+  color: var(--gold-snitch);
+}
+
+.footer-socials span {
+  color: var(--gold-brass);
+}
+
+.admin-login-foot {
+  color: var(--gold-title) !important;
+  text-decoration: underline !important;
+}
+
+.footer-hp-reference {
+  margin-bottom: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.96rem;
+  letter-spacing: 0.06em;
+  color: var(--text-owl-silver);
+}
+
+.hp-ref-highlight {
+  font-family: 'Cinzel', serif;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--gold-snitch);
+}
+
+.footer-copyright {
+  margin-bottom: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.88rem;
+  color: var(--text-owl-silver);
+}
+
+.copyright-symbol {
+  color: var(--gold-snitch);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Modal Detail Konten — The Daily Prophet / Pensieve Archive
+   ========================================================================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(4, 7, 13, 0.88);
+  backdrop-filter: blur(8px);
+}
+
+.modal-dialog {
+  position: relative;
+  z-index: 1001;
+  max-width: 720px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 22px 24px 28px;
+  border: 2px solid var(--gold-brass);
+}
+
+.modal-dialog:hover {
+  transform: none;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.modal-prophet-banner {
+  text-align: center;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(156, 122, 60, 0.45);
+}
+
+.modal-prophet-banner span {
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-snitch);
+}
+
+.modal-portrait-box {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  margin-bottom: 18px;
+  background: radial-gradient(circle at center, var(--bg-chamber-stone) 0%, var(--bg-hogwarts-night) 100%);
+}
+
+.modal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-heading {
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  margin-bottom: 0;
+}
+
+.modal-content-text {
+  white-space: pre-line;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Admin Login & Mini CMS Dashboard (admin.html)
+   ========================================================================== */
+.login-section {
+  min-height: 100vh;
+  padding: 36px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 470px;
+  padding: 42px 32px 34px;
+}
+
+.mirror-login-arch {
+  border-radius: 150px 150px 12px 12px;
+  padding-top: 52px;
+}
+
+.login-box:hover,
+.cms-panel:hover {
+  transform: none;
+}
+
+.login-kicker,
+.cms-kicker {
+  margin-bottom: 6px;
+}
+
+.login-box .hp-chapter-heading {
+  margin-bottom: 8px;
+}
+
+.muted-subtitle {
+  margin-bottom: 22px;
+}
+
+.back-link-wrap {
+  margin-top: 20px;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+.back-text-link {
+  color: var(--patronus-blue);
+  text-decoration: none;
+}
+
+.back-text-link:hover {
+  color: var(--gold-snitch);
+  text-decoration: underline;
+}
+
+.cms-dashboard {
+  padding: 48px 0 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.cms-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(156, 122, 60, 0.4);
+}
+
+.cms-header h1,
+.cms-user-meta {
+  margin-bottom: 0;
+}
+
+.cms-user-meta {
+  margin-top: 8px;
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-owl-silver);
+}
+
+.cms-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.cms-panel {
+  padding: 28px;
+}
+
+.panel-title {
+  font-size: 1.35rem;
+  margin-bottom: 20px;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold-snitch);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-parchment);
+  background-color: rgba(7, 11, 20, 0.88);
+  border: 1px solid rgba(156, 122, 60, 0.42);
+  border-radius: 6px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-ink-faded);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--gold-snitch);
+  box-shadow: 0 0 16px var(--patronus-mist);
+}
+
+.feedback-error {
+  color: #FECACA;
+  background: rgba(116, 0, 1, 0.58);
+  border: 1px solid var(--gryffindor-scarlet);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.feedback-success {
+  color: #A7F3D0;
+  background: rgba(26, 71, 42, 0.65);
+  border: 1px solid var(--floo-emerald);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.admin-content-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid rgba(156, 122, 60, 0.35);
+  border-radius: 8px;
+  background-color: rgba(7, 11, 20, 0.72);
+}
+
+.admin-item-info {
+  flex: 1;
+}
+
+.admin-item-info h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  color: var(--text-parchment);
+  margin: 10px 0 6px;
+}
+
+.admin-item-info p {
+  font-size: 0.92rem;
+  color: var(--text-owl-silver);
+  margin-bottom: 0;
+}
+
+.empty-state {
+  color: var(--text-ink-faded);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Responsive & Reduced Motion
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .marauders-trail {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .arrival-ensemble-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .arrival-portrait-col {
+    order: -1;
+  }
+
+  .mirror-erised-arch {
+    border-radius: 90px 90px 12px 12px;
+    padding: 44px 20px 32px;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .wizarding-section {
+    padding: 48px 0;
+  }
+
+  .mirror-login-arch {
+    border-radius: 16px;
+    padding: 34px 22px 28px;
+  }
+
+  .golden-snitch-trigger {
+    right: 14px;
+    bottom: 14px;
+    width: 60px;
+  }
+
+  .admin-item {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .floating-candle {
+    animation: none;
+  }
+
+  .ink-reveal {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .hp-project-card,
+  .portfolio-card-img,
+  .protagonist-portrait-svg,
+  .hp-btn-primary,
+  .hp-btn-brass {
+    transition: none;
+  }
+}
